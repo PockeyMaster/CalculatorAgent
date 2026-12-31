@@ -1,0 +1,9 @@
+.env
+node_modules/
+*.log
+*.tmp
+.env.local
+.env.*
+!.env.example
+/CalculatorAgent.zip
+/CalculatorMCP.zip
