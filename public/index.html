@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云价助手 · ECS 选型与报价</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2855ec"/><path d="M8 14 20 8l12 6-12 6z" fill="white"/><path d="m9 20 11 6 11-6M9 26l11 6 11-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>云价助手</div>
+  <div class="subbrand">Calculator Agent</div>
+  <div class="controls">
+    <select id="parser" aria-label="解析方式" hidden><option value="local">本地解析</option><option value="model">模型解析</option></select>
+    <select id="source" aria-label="数据来源"><option value="catalog">实时目录价</option><option value="live">在线询价 · 试验</option><option value="snapshot">上海一快照</option><option value="demo">模拟数据</option></select>
+    <button id="reset"><span>＋</span> 新对话</button>
+  </div>
+</div></header>
+<main>
+<section class="workspace">
+  <div class="heading"><h1>对话选型</h1><span>弹性云服务器 ECS</span></div>
+  <div id="history" aria-live="polite">
+    <div id="welcome">
+      <div class="hero">
+        <div class="kicker">ECS &nbsp; / &nbsp; Linux</div>
+        <h2>需要什么样的云服务器？</h2>
+        <p>告诉我地域、核数和内存，我来筛选规格、比较总价。</p>
+        <svg class="server" aria-hidden="true" viewBox="0 0 190 160">
+          <defs><linearGradient id="cap" x2="0.9" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a5caff"/></linearGradient>
+          <g id="layer"><path fill="#638aff" d="M35 37 95 9l60 28v18L95 84 35 55Z"/><path fill="#315de4" d="M95 66v18l60-29V37Z"/><path d="M35 37 95 8l60 29-60 29Z" fill="url(#cap)" stroke="white"/><path d="M46 48l23 11" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="142" cy="52" r="3" fill="#68ffed"/></g></defs>
+          <path d="m5 105 90-42 90 42-90 45Z" fill="#d1dfff" stroke="#91b4fc" stroke-dasharray="4"/>
+          <use href="#layer" y="54"/><use href="#layer" y="29"/><use href="#layer" y="4"/>
+          <path d="m83 39 10 5 17-9" stroke="#3866ec" stroke-width="4" fill="none"/>
+        </svg>
+      </div>
+      <h3>试试这些需求</h3>
+      <div id="examples"></div>
+    </div>
+    <div id="thread"></div>
+  </div>
+  <div class="compose">
+    <div id="conditions"></div>
+    <form><textarea aria-label="配置需求" placeholder="例如，上海 4 核 8G，3 台，包一年…" maxlength="500" rows="2"></textarea>
+    <div class="actions"><span id="mode">本地解析 · Enter 发送</span><button type="submit" id="send" aria-label="发送需求"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </form>
+    <p id="notice"></p>
+  </div>
+</section>
+<aside>
+  <div class="heading"><h1>报价清单</h1><b id="count">0</b><button id="clear">清空</button></div>
+  <div id="cart"></div>
+  <div class="summary"><div>费用合计 <strong id="total">¥0.00</strong></div>
+    <button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>导出清单 CSV</button>
+    <small>可用 Excel 打开 · 清单保存在此浏览器</small>
+  </div>
+</aside>
+</main>
+<script type="module" src="/app.js"></script>
+</body></html>

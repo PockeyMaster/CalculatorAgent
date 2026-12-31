@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "calculator": {
+      "command": "node",
+      "args": ["D:/work/CalculatorAgent/dist/calculator-mcp.mjs"],
+      "env": {
+        "CALCULATOR_SOURCE": "catalog"
+      }
+    }
+  }
+}

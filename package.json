@@ -1,0 +1,25 @@
+{
+  "name": "calculator-agent",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.ts",
+    "test": "node --test test/*.test.ts",
+    "build": "node build.mjs",
+    "mcp": "node mcp-server.ts",
+    "build:mcp": "node scripts/build-mcp.mjs",
+    "check:mcp": "node scripts/check-mcp.mjs",
+    "check:http": "node scripts/check-mcp.mjs --http"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

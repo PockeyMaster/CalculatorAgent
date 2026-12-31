@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云价助手 · ECS 选型与报价</title>
+<style>*{box-sizing:border-box}
+:root{font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;color:#172543;background:#f3f6fb;font-size:14px;--blue:#2c59dd;--gray:#667793;--line:#e3e9f3}
+body,h1,h2,h3,p{margin:0}
+button,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer;border:0;background:none}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+button:not(:disabled):hover{color:var(--blue)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,main{max-width:1280px;width:94%;margin:auto}
+.bar,.brand,.controls,.heading,.actions,.offer,.summary div,.example,#export,#reset{display:flex;align-items:center}
+.bar{height:72px;gap:16px}
+.brand{font-size:20px;font-weight:700;gap:10px;letter-spacing:.5px}
+.brand svg{width:35px}
+.subbrand{border-left:1px solid var(--line);padding-left:16px;color:var(--gray);font-weight:500}
+.controls{margin-left:auto;gap:12px}
+select,#reset{border:1px solid #d8e0ed;font-size:13px;background:white;border-radius:9px;padding:8px 12px}
+#source{color:#8a5913;background:#fffaec;border-color:#f1dfb2}
+#reset{gap:5px}
+#reset span{font-size:18px;line-height:1}
+main{display:grid;grid-template-columns:minmax(0,1fr) 342px;gap:22px;height:calc(100dvh - 124px);margin:25px auto;min-height:610px;max-height:1050px}
+.workspace,aside{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 16px #233b6a06;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.heading{padding:0 24px;gap:12px;min-height:64px;border-bottom:1px solid var(--line)}
+h1{font-size:17px}
+.heading span,#count{background:#f0f4fd;color:#506caa;border-radius:6px;font-size:12px;padding:4px 9px}
+#clear{margin-left:auto;color:var(--gray);font-size:13px}
+#history,#cart{flex:1;overflow:auto;scrollbar-width:thin}
+#history,.compose{padding:0 28px}
+#welcome{margin:24px 0}
+.hero{padding:32px 28px;position:relative;overflow:hidden;background:linear-gradient(110deg,#f1f6ff 15%,#dfeaff);border-radius:15px;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(#89abf270 1px,transparent 1px) 0 0/14px 14px;mask-image:linear-gradient(90deg,transparent 50%,black)}
+.server{width:26%;height:100%;position:absolute;right:3%;top:0;z-index:-1}
+.kicker{color:var(--blue);font-weight:650;letter-spacing:1px;font-size:12px}
+h2{font-size:clamp(20px,2vw,28px);margin:10px 0}
+.hero p{color:#516783;max-width:74%;line-height:1.75}
+h3{color:var(--gray);font-size:13px;margin:24px 0 10px;font-weight:500}
+#examples{display:grid;gap:10px}
+.example{border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:left;gap:14px;line-height:1.55}
+.example:hover,.offer:hover{background:#f8faff;border-color:#b8cbfd}
+.example span{font-size:12px;color:#375fc4;background:#edf3ff;border-radius:6px;padding:4px 8px;flex-shrink:0}
+.example:nth-child(2) span{color:#127968;background:#e6f8f4}
+.example:nth-child(3) span{color:#7855b3;background:#f3eefe}
+i{font-style:normal;font-size:17px;color:#8292ac;margin-left:auto}
+.compose{padding-block:12px 15px}
+form{border:1px solid #c7d3e8;box-shadow:0 3px 10px #283f7510;border-radius:16px;padding:14px 14px 10px}
+form:focus-within{border-color:#789af5;box-shadow:0 0 0 3px #edf3ff}
+textarea{width:100%;border:0;resize:none;outline:none;font-size:15px;line-height:1.5}
+textarea::placeholder{color:#8a98b0}
+.actions,.summary div{justify-content:space-between}
+#mode,#notice,small{font-size:12px;color:var(--gray);line-height:1.6;display:block}
+#notice{text-align:center;margin-top:10px}
+#send,#export{background:var(--blue);color:white;border-radius:10px}
+#send{width:36px;height:36px;display:grid;place-items:center}
+#send svg,#export svg{width:20px}
+#send:not(:disabled):hover,#export:not(:disabled):hover{background:#1845ce;color:white}
+#cart{display:flex;flex-direction:column;padding:0 22px}
+.empty{margin:auto;text-align:center;color:var(--gray)}
+.empty svg{display:block;margin:0 auto 16px;width:72px}
+.empty b{color:#394965;font-size:15px}
+.empty p{margin-top:8px;font-size:13px}
+.summary{padding:22px;border-top:1px solid var(--line)}
+strong{color:#234fcc;font-size:17px;font-variant-numeric:tabular-nums}
+#total{font-size:24px}
+#export{margin:18px 0 9px;width:100%;padding:12px;justify-content:center;gap:8px;font-weight:600}
+#export:disabled{background:#e8edf6;color:#7584a0;opacity:1}
+.summary small{text-align:center}
+#conditions{display:flex;flex-wrap:wrap;gap:6px}
+#conditions span,.suggest{border:1px solid #d7e3fb;background:#f3f7ff;padding:4px 8px;color:#4063b0;font-size:12px;border-radius:7px;margin-bottom:9px}
+.suggest{margin:8px 8px 0 0}
+.user{margin:22px 0 16px auto;width:fit-content;max-width:90%;background:#2856da;color:white;padding:11px 16px;border-radius:14px 14px 3px;overflow-wrap:anywhere;line-height:1.6}
+.reply{line-height:1.75;margin:12px 0;padding-bottom:12px}
+.reply:before{content:'云价助手';color:#3054ac;font-weight:600;display:block;font-size:13px;margin-bottom:5px}
+.reply.error{color:#a24a19}
+.offer{gap:14px;padding:14px;margin:10px 0;border:1px solid var(--line);border-radius:12px;flex-wrap:wrap}
+.offer div{margin-right:auto;overflow-wrap:anywhere}
+.add{color:#2451c4;background:#edf3ff;border-radius:8px;font-size:13px;padding:7px 12px}
+.line{padding:18px 0;border-bottom:1px solid var(--line);line-height:1.8}
+.line p{font-size:13px;color:var(--gray)}
+.remove{float:right;font-size:19px;color:var(--gray);line-height:1}
+@media(max-height:800px){.hero{padding:18px 22px}h3{margin-top:14px}.example{padding:9px 12px}#welcome{margin:15px 0}.heading{min-height:52px}.bar{height:60px}main{height:calc(100dvh - 92px);margin:15px auto}.compose{padding-block:8px}}
+@media(max-width:1020px){main{grid-template-columns:minmax(0,1fr) 290px;gap:12px}#history,.compose{padding-inline:16px}.offer{gap:8px}.offer div{width:100%}.offer strong{margin-right:auto}}
+@media(max-width:800px){
+main{display:flex;flex-direction:column;max-height:none;height:auto;margin:12px auto}
+.workspace{height:max(645px,calc(100dvh - 96px))}aside{min-height:330px}.bar{height:auto;min-height:60px;flex-wrap:wrap;gap:6px;padding:10px 0}
+.brand{font-size:16px;gap:6px}.brand svg{width:29px}.subbrand,.server{display:none}.controls{gap:4px}
+select,#reset{padding:7px;font-size:12px}.heading{min-height:50px;padding:0 16px}.hero p{max-width:none;font-size:13px}.hero{padding:20px 15px}
+.example{gap:8px;font-size:13px;padding:10px}.example span{padding:3px 5px}#cart{padding-block:20px}#notice{font-size:11px}#welcome{margin:16px 0}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2855ec"/><path d="M8 14 20 8l12 6-12 6z" fill="white"/><path d="m9 20 11 6 11-6M9 26l11 6 11-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>云价助手</div>
+  <div class="subbrand">Calculator Agent</div>
+  <div class="controls">
+    <select id="parser" aria-label="解析方式" hidden><option value="local">本地解析</option><option value="model">模型解析</option></select>
+    <select id="source" aria-label="数据来源"><option value="catalog">实时目录价</option><option value="live">在线询价 · 试验</option><option value="snapshot">上海一快照</option><option value="demo">模拟数据</option></select>
+    <button id="reset"><span>＋</span> 新对话</button>
+  </div>
+</div></header>
+<main>
+<section class="workspace">
+  <div class="heading"><h1>对话选型</h1><span>弹性云服务器 ECS</span></div>
+  <div id="history" aria-live="polite">
+    <div id="welcome">
+      <div class="hero">
+        <div class="kicker">ECS &nbsp; / &nbsp; Linux</div>
+        <h2>需要什么样的云服务器？</h2>
+        <p>告诉我地域、核数和内存，我来筛选规格、比较总价。</p>
+        <svg class="server" aria-hidden="true" viewBox="0 0 190 160">
+          <defs><linearGradient id="cap" x2="0.9" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a5caff"/></linearGradient>
+          <g id="layer"><path fill="#638aff" d="M35 37 95 9l60 28v18L95 84 35 55Z"/><path fill="#315de4" d="M95 66v18l60-29V37Z"/><path d="M35 37 95 8l60 29-60 29Z" fill="url(#cap)" stroke="white"/><path d="M46 48l23 11" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="142" cy="52" r="3" fill="#68ffed"/></g></defs>
+          <path d="m5 105 90-42 90 42-90 45Z" fill="#d1dfff" stroke="#91b4fc" stroke-dasharray="4"/>
+          <use href="#layer" y="54"/><use href="#layer" y="29"/><use href="#layer" y="4"/>
+          <path d="m83 39 10 5 17-9" stroke="#3866ec" stroke-width="4" fill="none"/>
+        </svg>
+      </div>
+      <h3>试试这些需求</h3>
+      <div id="examples"></div>
+    </div>
+    <div id="thread"></div>
+  </div>
+  <div class="compose">
+    <div id="conditions"></div>
+    <form><textarea aria-label="配置需求" placeholder="例如，上海 4 核 8G，3 台，包一年…" maxlength="500" rows="2"></textarea>
+    <div class="actions"><span id="mode">本地解析 · Enter 发送</span><button type="submit" id="send" aria-label="发送需求"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </form>
+    <p id="notice"></p>
+  </div>
+</section>
+<aside>
+  <div class="heading"><h1>报价清单</h1><b id="count">0</b><button id="clear">清空</button></div>
+  <div id="cart"></div>
+  <div class="summary"><div>费用合计 <strong id="total">¥0.00</strong></div>
+    <button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>导出清单 CSV</button>
+    <small>可用 Excel 打开 · 清单保存在此浏览器</small>
+  </div>
+</aside>
+</main>
+<script>"use strict";
+const regions = { '上海': 'cn-east-3', '北京': 'cn-north-4', '广州': 'cn-south-1' }         
+                    
+                               
+              
+                 
+                  
+                     
+                   
+                 
+               
+                 
+                             
+                 
+ 
+class InputError extends Error {}
+const ranges = {cpu:[1,1024], memory:[1,8192], quantity:[1,100], months:[1,36], disk:[0,32768], budget:[0,100000000]}
+function validate(input         )       {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new InputError('需求格式有误，请重新描述。')
+  for (const [key, value] of Object.entries(input)) {
+    if (Object.hasOwn(ranges,key)) {
+      const [lo,hi] = ranges[key                       ]
+      if (typeof value === 'number' && Number.isSafeInteger(value) && value>=lo && value<=hi) continue
+    } else if (key==='region' && typeof value==='string' && Object.hasOwn(regions,value)) continue
+    else if (key==='arch' && ['ARM','x86','不限'].includes(String(value)) && typeof value==='string') continue
+    else if (key==='family' && typeof value==='string' && /^(?:不限|[a-z][a-z0-9_-]{0,20})$/i.test(value)) continue
+    else if (['cpuMin','memoryMin'].includes(key) && typeof value==='boolean') continue
+    throw new InputError('无法识别参数 '+key+'，请输入有效的正整数或支持的选项。')
+  }
+  const n = input        
+  if (n.months && n.months>11 && n.months%12) throw new InputError('支持 1–11 个月或 1–3 整年。')
+  if (n.disk && n.disk<40) throw new InputError('演示系统盘支持 40–32768 GB。')
+  return n
+}
+function normalize(message       ) {
+  const digits='零一二三四五六七八九'
+  return message.normalize('NFKC').replace(/(?<=\d)\s+(?=\d)|(?<=[a-z])\s+(?=[a-z])/gi,',')
+    .replace(/\s+/g,'').replace(/两/g,'二')
+    .replace(/[零一二三四五六七八九十百千]+(?=个?月|年|台|核|[gGcC]|万|元|块|套)/g, v=>{
+      let total=0, digit=0
+      for(const c of v) {
+        if(digits.includes(c)) digit=digit*10+digits.indexOf(c)
+        else {total+=(digit||1)*({十:10,百:100,千:1000}[c]||0);digit=0}
+      }
+      return String(total+digit)
+    })
+}
+function localPatch(message       )      {
+  const s=normalize(message)
+  const p     ={}
+  for(const name of Object.keys(regions)                            ) {
+    if(s.includes(name)||s.includes(regions[name])) p.region=name
+  }
+  const cpu=s.replace(/x86/ig,',').match(/(\d+)(?:个?核|v?cpu|c(?![a-z]))/i) || s.match(/(?:cpu|核数)(?:改成|改为|换成|为|要)?(\d+)/i)
+  if(cpu) {p.cpu=+cpu[1];p.cpuMin=/(?:至少|最低|不低于|起步)\d+(?:核|c)|\d+(?:核|c)以上/i.test(s)}
+  const d=s.match(/(?:系统盘|硬盘|磁盘|云盘|盘)(?:容量)?(?:改为|改成|换成|加到|为|要|配)?(\d+)(?:gb?|吉)?/i)
+    || s.match(/(\d+)gb?(?:的)?(?:系统盘|硬盘|磁盘|云盘|盘)/i)
+  if(d) p.disk=Number(d[1])
+  if(/(?:去掉|不含|不要|取消|不算)(?:系统盘|硬盘|磁盘)|只算(?:主机|实例)/.test(s))p.disk=0
+  const rest=d?s.replace(d[0],''):s
+  const mem=rest.match(/(\d+)(?:gb?|吉)(?![a-z])/i)||rest.match(/内存(?:改为|改成|换成|加到|为|要)?(\d+)/)
+  if(mem) {p.memory=+mem[1];p.memoryMin=/(?:至少|最低|不低于)(?:\d+(?:核|c))?(?:内存)?\d+g|\d+g(?:b)?以上/i.test(rest)}
+  const qty=s.match(/(\d+)(?:台|套)/)
+  if(qty)p.quantity=+qty[1]
+  const duration=s.match(/(\d+)(年|个?月)/)
+  if(duration) p.months=+duration[1]*(duration[2]==='年'?12:1)
+  else if(/半年/.test(s))p.months=6
+  else if(/包年|年付/.test(s))p.months=12
+  else if(/包月|月付/.test(s))p.months=1
+  const budget=s.match(/(?:预算|不超过|不高于|控制在|最多)(?:改成|改为|为|是|在)?[¥￥]?(\d+(?:\.\d+)?)(万)?|(\d+(?:\.\d+)?)(万)?(?:块|元)?以内/)
+  if(budget){
+    p.budget=Number(budget[1]||budget[3])*(budget[2]||budget[4]?10000:1)
+    if(!p.budget)throw new InputError('总预算需要大于 0 元。移除上限请说「取消预算」。')
+  }
+  if(/(?:取消|去掉|不限|不设)预算|预算不限/.test(s))p.budget=0
+  if(/x86/i.test(s))p.arch='x86'
+  if(/arm|鲲鹏/i.test(s))p.arch='ARM'
+  if(/架构不限|不限架构/.test(s))p.arch='不限'
+  const family=s.match(/(?:系列(?:改成|换成|改为)?)([a-z]+\d+[a-z]*(?:-[a-z]+\d+)?)|([a-z]+\d+[a-z]*(?:-[a-z]+\d+)?)(?:系列|型)/i)
+    ||message.trim().match(/^(?:改用|换成|改成|用|选)?\s*([a-z]+\d+[a-z]*(?:-[a-z]+\d+)?)$/i)
+  if(family&&!/^(?:x86|arm64)$/i.test(family[1]||family[2]))p.family=(family[1]||family[2]).toLowerCase()
+  if(/系列不限|不限系列/.test(s))p.family='不限'
+  return p
+}
+
+async function interpret(message       , prior     , model                                   ) {
+  const s=normalize(message)
+  if(/windows|按需|小时|带宽|公网|数据盘|rds|mysql|redis|数据库|gpu|竞价|包年包月|每月预算|每台预算|月预算|单台预算|数据卷|[0-9]tb/i.test(s))
+    throw new InputError('本版仅估算 Linux ECS 包月或包年费用，预算按全部实例的整段周期计算。可另选演示系统盘。')
+  if(/深圳|香港|杭州|成都|贵阳|南京|乌兰察布|新加坡|上海二|北京一|北京三|上海2(?!\d|台|核|年|个|月|[cg])/i.test(s))
+    throw new InputError('当前仅支持上海一、北京四和广州，请指定其中一个地域。')
+  if(/(?:^|[^a-z\d])-\d|[0-9]\.\d+(?:g|核|台|月|年)|\d+(?:核|g)?[至到~\-]\d+|(?:最多|不超过)\d+(?:核|g)/i.test(s.replace(/x86/ig,'')))
+    throw new InputError('核数、内存和台数请用正整数。本版支持精确值和「至少」，暂不支持区间。')
+  const fixed=localPatch(message)
+  const patch=validate(model ? {...validate(await model(message,prior)),...fixed}:fixed)
+  if(!Object.keys(patch).length && !/重新报价|再查|最便宜|低价|多少钱|便宜|linux|ecs|服务器/i.test(s))
+    throw new InputError('没识别到配置变更。可以说「内存改成 16G」「改成 2 台」或「取消预算」。')
+  const next={...prior,...patch}
+  if(patch.cpu!==undefined)next.cpuMin=patch.cpuMin??false
+  if(patch.memory!==undefined)next.memoryMin=patch.memoryMin??false
+  return validate(next)
+}
+
+
+                                                                                                                                        
+                                                                                                    
+                        
+                                       
+                                            
+ 
+const demo          = {
+  async catalog(n){
+    const families                                  =[
+      ['s6','x86',100,[2,4,8,16]],['c7','x86',128,[2,4,8,16,32]],['kc1','ARM',88,[4,8,16,32]]
+    ]
+    const specs       =[]
+    for(const [family,arch,rate,sizes] of families) for(const cpu of sizes) for(const ratio of [2,4,8]){
+      const memory=cpu*ratio
+      const regional={上海:100,北京:96,广州:102}[n.region]
+      specs.push({code:'demo-'+family+'-'+cpu+'c'+memory+'g',cpu,memory,arch,family,
+        monthly:Math.round((cpu*3200+memory*800)*rate*regional/10000)})
+    }
+    return specs
+  },
+  async quote(n,s){
+    return (s.monthly  + n.disk*50)*n.months*n.quantity
+  }
+}
+
+async function resolve(need     ,source                                   , provider         ){
+  const missing=[!need.region&&'地域（上海、北京或广州）',!need.cpu&&'核数',!need.memory&&'内存'].filter(Boolean)
+  if(missing.length) return {status:'ask',message:'还需要'+missing.join('、')+'。已填写的条件会保留。',items:[]}
+  const n={quantity:1,months:1,disk:0,...need}           
+  if(source!=='demo'&&n.disk) return {status:'ask',message:'当前模式仅支持计算实例。回复「去掉系统盘」可单独查询实例费用。',items:[],alternatives:['去掉系统盘']}
+  if(source==='snapshot'&&(n.region!=='上海'||n.cpu!==4||![8,16].includes(n.memory)||n.months===10||n.months===11))
+    return {status:'ask',message:'快照只收录上海一 4 核 8G 和 16G 样本，支持 1–9 个月或 1–3 年。',items:[],alternatives:['上海4核8G包一年','上海4核16G包一年']}
+  const catalog=await provider.catalog(n)
+  if(!catalog.length)throw new InputError('未取得可识别的 Linux 实例目录，请检查数据接口。')
+  const pool=catalog.filter(s=>(!n.arch||n.arch==='不限'||s.arch===n.arch)&&
+    (!n.family||n.family==='不限'||s.family===n.family.toLowerCase()))
+  const matches=pool.filter(s=>(n.cpuMin?s.cpu>=n.cpu:s.cpu===n.cpu)&&(n.memoryMin?s.memory>=n.memory:s.memory===n.memory))
+  if(!matches.length){
+    const distance=(s     )=>Math.abs(s.cpu-n.cpu)*8+Math.abs(s.memory-n.memory)
+    const alternatives=[...new Set(pool.sort((a,b)=>distance(a)-distance(b)).map(s=>s.cpu+'核'+s.memory+'G'))].slice(0,3)
+    return {status:'none',message:alternatives.length?'没有完全匹配的规格。可改为 '+alternatives.join('、')+'，原条件仍保留。':'当前架构或系列没有可选项，可试试「架构不限，系列不限」。',items:[],alternatives}
+  }
+  const priced=[]
+  const subset=source==='live'?matches.sort((a,b)=>(a.catalogCents??Infinity)-(b.catalogCents??Infinity)).slice(0,8):matches
+  let failed=0
+  for(const s of subset){
+    try {
+      const total=await provider.quote(n,s)
+      if(!Number.isSafeInteger(total)||total<=0)throw new Error('金额无效')
+      const {code,cpu,memory,family,arch}=s
+      priced.push({code,cpu,memory,family,arch,source,total,catalogTotal:s.catalogCents?s.catalogCents*n.quantity:undefined,quantity:n.quantity,months:n.months,region:n.region,disk:n.disk})
+    }catch{failed++}
+  }
+  if(!priced.length)throw new InputError(source==='live'?'没有取得有效的在线价格，请检查询价接口。可切换「实时目录价」单独查看目录估算。':'没有可用的目录金额，请检查当前周期的计划。')
+  priced.sort((a,b)=>a.total-b.total)
+  const available=priced.filter(p=>!n.budget||p.total<=n.budget*100)
+  const label=source==='snapshot'?'上海一快照估算。':source==='catalog'?'实时目录估算。':source==='live'?'询价接口返回。':''
+  const scope=label+(priced.length<matches.length?'匹配 '+matches.length+' 个规格，成功计价 '+priced.length+' 个，仅比较已计价项。':'')
+  if(!available.length) return {status:'budget',message:scope+'已报价项均超出预算，最低合计 ¥'+(priced[0].total/100).toFixed(2)+'。可以调整台数或取消预算。',items:[],alternatives:['取消预算']}
+  const items=available.slice(0,3)
+  return {status:'ok',message:scope+'找到 '+available.length+' 个符合条件的方案，按总价从低到高展示'+(available.length>3?'前 3 个':'')+'。'+
+    (failed?'有 '+failed+' 个询价失败。':'')+(items.some(i=>i.arch==='ARM')?'ARM 方案需确认软件兼容性。':''),items}
+}
+
+
+                                               
+
+                                                                                        
+                                                                                                                                                            
+
+function supportsPeriod(periods         ,unit       ,count       ) {
+  return periods.some(p=>p.periodType===unit && (Number(p.value)===count||
+    p.periodValueList?.some(v=>Number(v.value)===count)))
+}
+
+// For prepaid ECS an exact multi-year plan already includes all years.
+// Monthly plans can repeat only inside the SKU's published period list.
+function choosePlan(plans       ,yearly        ,count       ) {
+  const mode=yearly?'YEARLY':'MONTHLY'
+  const candidates=plans.filter(p=>p.billingMode===mode&&!p.feeInstallMode&&
+    p.condition==null&&!p.divisionList?.length&&(!p.planType||p.planType==='PRICEPLAN'))
+  return candidates.find(p=>Number(p.periodNum??1)===count)
+    ?? (!yearly?candidates.find(p=>Number(p.periodNum??1)===1):undefined)
+}
+
+function numeric(value        ) {
+  const part=String(value??'').trim().match(/^(\d+)(?=$|\s|BSSUNIT\.|GB|核)/i)
+  return part?Number(part[1]):0
+}
+function normalizeCatalog(data    ,n        )       {
+  const rows=data?.product?.ec2_vm
+  if(!Array.isArray(rows))return []
+  const yearly=n.months>=12
+  const count=yearly?n.months/12:n.months
+  const out       =[]
+  for(const raw of rows){
+    if(!raw||!Array.isArray(raw.planList)||!raw.resourceType||!raw.cloudServiceType)continue
+    const code=String(raw.resourceSpecCode||'')
+    if(!/^[a-z0-9_-]+\.[a-z0-9._-]+\.linux$/i.test(code))continue
+    const attrs=raw.productData||raw.attributes||raw
+    if([raw.type,attrs.type].some(t=>t&&t!=='normal'))continue
+    const cpu=numeric(attrs.cpu),memory=numeric(attrs.memshow)||numeric(attrs.mem)
+    if(!cpu||!memory)continue
+    const idx=raw.periodList
+    if(idx!=null){
+      const periods=Array.isArray(idx)?idx:data.period?.ec2_vm?.[idx]
+      if(!Array.isArray(periods)||!supportsPeriod(periods,yearly?'YEAR':'MONTH',count))continue
+    }
+    const plan=choosePlan(raw.planList,yearly,count)
+    if(!plan)continue
+    const family=String(attrs.series||code.split('.')[0]).toLowerCase()
+    const archName=attrs.instanceArch||attrs.arch
+    const arch=/arm|鲲鹏|aarch64/i.test(archName)?'ARM':/x86|amd|intel/i.test(archName)?'x86':'未知'
+    const price=Number(plan.amount)
+    const catalogCents=Number.isFinite(price)&&price>0
+      ?Math.round(price*100)*(count/Number(plan.periodNum??1)):undefined
+    out.push({code,cpu,memory,family,arch,catalogCents,raw:{...raw,plan}})
+  }
+  return out
+}
+
+async function directoryQuote(n        ,s     ){
+  if(!s.catalogCents)throw new InputError('该计划没有可计算的目录价。')
+  return s.catalogCents*n.quantity
+}
+
+
+                                          
+
+// Shanghai cn-east-3, 2026-12-31. Compact projection of regular Linux SKUs.
+// Columns: resourceSpecCode prefix, one month, one year, two years, three years (CNY).
+const samples                                                   =[
+ [8,[
+  ['x3e.4u.8g',324,1918.08,2903.04,3732.48],
+  ['x1i.4u.8g',324,1918.08,2903.04,3732.48],
+  ['ac9s.xlarge.2',275.95,2759.5,4635.96,5463.81],
+  ['ac9.xlarge.2',353.13,3517.17,5932.58,6991.97],
+  ['x2e.4u.8g',324,1918.08,2903.04,3732.48],
+  ['kx1.4u.8g',162,1321.92,2021.76,2566.08],
+  ['c9.xlarge.2',390.4,3904,6558.72,7729.92],
+  ['x1-c3.xlarge.2',439.1,4215.1,6849.5,7587.1],
+  ['at7.xlarge.2',46.24,462.4,924.8,1387.2],
+  ['ac8.xlarge.2',369.92,2885.38,4882.94,5726.36],
+  ['x1e.4u.8g',324,1918.08,2903.04,3732.48],
+  ['kc2.xlarge.2',267.16,2671.6,4488.29,5289.77],
+  ['s7n.xlarge.2',313.25,3132.5,5262.6,6202.35],
+  ['x1.4u.8g',216,1762.56,2695.68,3421.44],
+  ['c7t.xlarge.2',452.1,4521,7595.28,8951.58],
+  ['t7.xlarge.2',54.4,544,1088,1632],
+  ['s7.xlarge.2',319.64,3196.4,5369.95,6328.87],
+  ['ac7.xlarge.2',300.04,3000.4,5040.67,5940.79],
+  ['c7.xlarge.2',411,4110,6904.8,8137.8],
+  ['t6.xlarge.2',209.5,2095,3519,4148.1],
+  ['kc1.xlarge.2',288,2880,4838.4,5184],
+  ['c6s.xlarge.2',354,3540,5947.2,7009.2],
+  ['c3.xlarge.2',439.1,4215.1,6849.5,7587.1],
+  ['s3.xlarge.2',304.3,3043,5112.2,5477.4],
+  ['c6.xlarge.2',417.2,4004.4,6507,8260.56],
+  ['s6.xlarge.2',304.3,3043,5112.2,6025.14]
+ ]],
+ [16,[
+  ['x3e.4u.16g',432,2799.36,4250.88,5443.2],
+  ['x1i.4u.16g',432,2799.36,4250.88,5443.2],
+  ['ac9s.xlarge.4',415.14,4151.4,6974.35,8219.77],
+  ['c9e.xlarge.4',548.24,5482.4,9210.43,10855.15],
+  ['ac9.xlarge.4',465.48,4636.18,7820.06,9216.5],
+  ['x2e.4u.16g',432,2799.36,4250.88,5443.2],
+  ['kx1.4u.16g',259.2,2115.07,3234.82,4105.73],
+  ['c9.xlarge.4',498.4,4984,8373.12,9868.32],
+  ['x1-c3.xlarge.4',499.8,4798.4,7797.4,8637.1],
+  ['at7.xlarge.4',164.05,1640.5,3281,4921.5],
+  ['ac8.xlarge.4',488.08,3807.02,6442.66,7555.48],
+  ['x1e.4u.16g',432,2799.36,4250.88,5443.2],
+  ['kc2.xlarge.4',393.6,3936,6612.48,7793.28],
+  ['s7n.xlarge.4',443.7,4437,7454.16,8785.26],
+  ['c7e.xlarge.4',577.28,5772.8,9698.3,11430.14],
+  ['x1.4u.16g',324,2643.84,4043.52,5132.16],
+  ['t7.xlarge.4',193,1930,3860,5790],
+  ['ir7.xlarge.4',676.2,6762,11360.16,13388.76],
+  ['s7.xlarge.4',452.76,4527.6,7606.37,8964.65],
+  ['ac7.xlarge.4',446.08,4460.8,7494.14,8832.38],
+  ['c7.xlarge.4',524.8,5248,8816.64,10391.04],
+  ['g6.xlarge.4',3036.4,30364,51011.52,60120.72],
+  ['t6.xlarge.4',326.4,3264,5484,6462.72],
+  ['d6.xlarge.4',786.2,7862,13208.16,15566.76],
+  ['ir3.xlarge.4',614.74,6147.4,10327.63,12171.85],
+  ['kc1.xlarge.4',390,3900,6552,7020],
+  ['c3.xlarge.4',499.8,4798.4,7797.4,8637.1],
+  ['s3.xlarge.4',431.2,4139.6,6726.7,7451.1],
+  ['c6.xlarge.4',499.8,4798.4,7797.4,9896.04],
+  ['s6.xlarge.4',431.2,4139.6,6726.7,8537.76]
+ ]]
+]
+const snapshotRows=samples.flatMap(([mem,rows])=>rows.map(([spec,...prices])=>({
+  resourceSpecCode:spec+'.linux',cloudServiceType:'hws.service.type.ec2',resourceType:'hws.resource.type.vm',
+  type:'normal',cpu:'4BSSUNIT.pluralUnit.23',memshow:mem+'BSSUNIT.pluralUnit.102 dataInfo_44_',
+  instanceArch:/^(kx1|kc1|kc2)\./.test(spec)?'arm64':'x86',periodList:0,
+  planList:prices.map((amount,i)=>({billingMode:i?'YEARLY':'MONTHLY',periodNum:i||1,amount,planType:'PRICEPLAN'}))
+})))
+const periods=[...Array.from({length:9},(_,i)=>({periodType:'MONTH',value:i+1})),...[1,2,3].map(value=>({periodType:'YEAR',value}))]
+const snapshot         ={
+  async catalog(n){
+    return n.region==='上海'?normalizeCatalog({product:{ec2_vm:snapshotRows},period:{ec2_vm:[periods]}},n):[]
+  },
+  quote:directoryQuote
+}
+
+const money=cents=>'¥'+(cents/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})
+const duration=m=>m%12===0?m/12+' 年':m+' 个月'
+const scope=i=>i.disk?'含 '+i.disk+' GB 演示系统盘':'仅计算实例'
+const total=cart=>cart.reduce((sum,item)=>sum+item.total,0)
+function csv(cart){
+  const rows=[['来源','服务','地域','系列','规格标识','架构','核数','内存 GB','系统','系统盘 GB','台数','月数','费用范围（均不含公网、数据盘及付费镜像）','合计 CNY']]
+  const labels={catalog:'华为云目录估算',snapshot:'上海一目录快照 2026-12-31',live:'在线试验报价，需复核',demo:'演示数据，非官网报价'}
+  for(const i of cart) rows.push([labels[i.source],'ECS',i.region,i.family,i.code,i.arch,i.cpu,i.memory,'Linux',i.disk,i.quantity,i.months,scope(i),(i.total/100).toFixed(2)])
+  rows.push(['总计',...Array(12).fill(''),(total(cart)/100).toFixed(2)])
+  const escape=v=>'"'+String(v).replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"'
+  return '\uFEFF'+rows.map(row=>row.map(escape).join(',')).join('\r\n')
+}
+
+
+const $=s=>document.querySelector(s)
+const source=$('#source'), parser=$('#parser'), input=$('textarea'), thread=$('#thread'), historyBox=$('#history')
+let cart=[],need={},busy=false,latest=[]
+const key=()=> 'ecs.cart.v1.'+source.value
+function element(tag,text,cls){
+  const el=document.createElement(tag)
+  if(text!==undefined)el.textContent=text
+  if(cls)el.className=cls
+  return el
+}
+function button(label,fn,cls){
+  const b=element('button',label,cls)
+  b.onclick=fn
+  return b
+}
+function describe(i){
+  return i.region+' · '+i.cpu+' 核 '+i.memory+'G · '+i.quantity+' 台 × '+duration(i.months)
+}
+function renderCart(){
+  const list=$('#cart')
+  list.replaceChildren()
+  $('#count').textContent=cart.length
+  $('#total').textContent=money(total(cart))
+  $('#export').disabled=$('#clear').disabled=!cart.length
+  if(!cart.length){
+    const empty=element('div',undefined,'empty')
+    empty.innerHTML='<svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="35" fill="#eff4fc"/><g fill="white" stroke="#99afd7" stroke-width="2"><rect x="23" y="15" rx="4" width="28" height="37" transform="rotate(10 37 34)"/><rect x="18" y="21" rx="4" width="29" height="36"/><path d="M25 31h15m-15 7h11m-11 7h8"/></g><circle cx="48" cy="49" r="10" fill="#5e82e7"/><path d="M43 49h10m-5-5v10" stroke="white" stroke-width="2"/></svg><b>还没有添加方案</b><p>选好规格后，点击「加入清单」</p>'
+    list.append(empty)
+  }
+  cart.forEach((i,idx)=>{
+    const line=element('div',undefined,'line')
+    const remove=button('×',()=>{cart.splice(idx,1);saveCart()},'remove')
+    remove.setAttribute('aria-label','移除第 '+(idx+1)+' 项')
+    line.append(remove,element('b',i.family+' · '+i.arch),element('p',describe(i)),
+      element('p',scope(i)),element('strong',money(i.total)))
+    list.append(line)
+  })
+}
+function saveCart(){
+  try{localStorage.setItem(key(),JSON.stringify(cart))}catch{$('.summary small').textContent='浏览器存储不可用，请及时导出'}
+  renderCart()
+}
+$('#clear').onclick=()=>{if(confirm('清空当前数据源的报价清单？')){cart=[];saveCart()}}
+$('#export').onclick=()=>{
+  const a=element('a')
+  a.href=URL.createObjectURL(new Blob([csv(cart)],{type:'text/csv;charset=utf-8;'}))
+  a.download='ECS-'+source.value+'-报价清单.csv'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function reset(){
+  need={}
+  latest=[]
+  thread.replaceChildren()
+  $('#conditions').replaceChildren()
+  $('#welcome').hidden=false
+  input.value=''
+  historyBox.scrollTop=0
+  input.focus()
+}
+function init(){
+  reset()
+  const live=source.value!=='demo'
+  $('#notice').textContent={
+    catalog:'实时读取华为云目录 · 仅估算计算实例，未核验库存、活动资格和成交价。',
+    live:'在线询价试验 · 仅计算实例，报价需复核，不代表库存或成交价。',
+    snapshot:'2026-12-31 上海一目录快照 · 仅 4 核 8G / 16G 样本，非实时成交价。',
+    demo:'演示费率，非官网报价 · 默认 1 台、1 个月，仅含实例及明确指定的系统盘。'
+  }[source.value]
+  const examples=source.value==='snapshot'?[
+    ['多台比价','上海 4核8G，3 台，包一年'],
+    ['跨年比价','上海 x86，4核16G，买 2 年'],
+    ['限定架构','上海 ARM 4核8G，包 6 个月']
+  ]:[
+    ['多台比价','上海 4核8G，3 台，包一年'],
+    ['限定预算',live?'北京 8核16G，买 6 个月，总预算 5000 元':'北京 4核8G，系统盘 100G，包一年，预算 3000 元'],
+    ['限定架构','广州 x86，至少 4 核 16G，2 台，包月']
+  ]
+  $('#examples').replaceChildren()
+  for(const [label,text] of examples){
+    const b=button('',()=>send(text),'example')
+    b.append(element('span',label),element('div',text),element('i','↗'))
+    $('#examples').append(b)
+  }
+  try{cart=JSON.parse(localStorage.getItem(key())||'[]').filter(i=>i.source===source.value&&Number.isSafeInteger(i.total))}catch{cart=[]}
+  renderCart()
+}
+function conditions(){
+  const n=need
+  const chips=[n.region,n.cpu&&(n.cpuMin?'≥ ':'')+n.cpu+' 核',n.memory&&(n.memoryMin?'≥ ':'')+n.memory+'G',
+    n.arch,n.family,(n.quantity||1)+' 台',duration(n.months||1),n.disk?'系统盘 '+n.disk+'G':'仅实例',n.budget?'预算 ¥'+n.budget:'']
+  $('#conditions').replaceChildren(...chips.filter(Boolean).map(t=>element('span',t)))
+}
+function answer(box,data){
+  box.replaceChildren(element('p',data.message))
+  if(data.status==='error')box.classList.add('error')
+  latest=data.items
+  for(const [index,i] of data.items.entries()){
+    const row=element('div',undefined,'offer')
+    const info=element('div')
+    info.append(element('b',(index+1)+'. '+i.family+' · '+i.arch+'  /  '+i.cpu+' 核 '+i.memory+'G'),
+      element('small',i.region+' · '+i.quantity+' 台 × '+duration(i.months)+' · '+scope(i)))
+    if(i.source!=='demo')info.append(element('small',i.code))
+    if(i.source==='live'&&i.catalogTotal)info.append(element('small','目录估算 '+money(i.catalogTotal)+' · 右侧为询价结果'))
+    const add=button('加入清单',()=>{
+      cart.push(i)
+      saveCart()
+      add.disabled=true
+      add.textContent='已加入 ✓'
+      setTimeout(()=>{add.textContent='加入清单';add.disabled=false},1300)
+    },'add')
+    row.append(info,element('strong',money(i.total)),add)
+    box.append(row)
+  }
+  const options=data.alternatives||[]
+  for(const opt of options)box.append(button(opt,()=>send(opt),'suggest'))
+  if(data.items.length)box.append(element('small','全周期总价，不含公网、数据盘及付费镜像。可说「内存改成 16G」或「第一个加入清单」。'))
+}
+function cartCommand(text){
+  const cmd=text.replace(/[\s。，！]/g,'')
+  if(/^(?:帮我)?导出(?:报价)?(?:清单|CSV|Excel)?$/i.test(cmd)){
+    if(!cart.length)return '清单还是空的，请先加入一个方案。'
+    $('#export').click()
+    return '已发起 CSV 下载，可用 Excel 打开。'
+  }
+  const select=cmd.match(/^(?:帮我)?(?:把|将|选择|选|要)?(?:方案)?第?([一二三123])(?:个|项|种)?(?:方案)?(?:加到|加入|添加到)(?:报价)?清单$/)
+  if(!select)return ''
+  const item=latest[Number(select[1]||0)-1]||latest['一二三'.indexOf(select[1])]
+  if(!item)return '请从最近一次报价中选择已有的方案。'
+  cart.push(item)
+  saveCart()
+  return '已加入 '+item.family+'，'+describe(item)+'。清单合计 '+money(total(cart))+'。'
+}
+async function send(text) {
+  if(!text.trim()||busy)return
+  busy=true
+  for(const b of [source,parser,$('#reset'),$('#send')])b.disabled=true
+  $('#welcome').hidden=true
+  input.value=''
+  const question=element('div',text,'user')
+  const box=element('div','正在筛选规格并核算费用…','reply')
+  thread.append(question,box)
+  historyBox.scrollTop=historyBox.scrollHeight
+  try{
+    const reply=cartCommand(text)
+    if(reply){box.textContent=reply;return}
+    latest=[]
+    const data=await requestQuote({message:text,need,source:source.value,model:parser.value==='model'})
+    need=data.need
+    conditions()
+    answer(box,data)
+  }catch(e){box.textContent=e.message==='Failed to fetch'?'连接失败，请检查本地服务。':e.message;box.classList.add('error')}
+  finally{
+    for(const b of [source,parser,$('#reset'),$('#send')])b.disabled=false
+    busy=false
+    historyBox.scrollTop=historyBox.scrollHeight
+    input.focus({preventScroll:true})
+  }
+}
+$('#reset').onclick=reset
+source.onchange=init
+parser.onchange=()=>{$('#mode').textContent=parser.value==='model'?'模型解析 · 需求将发往配置的模型服务':'本地解析 · Enter 发送'}
+$('form').onsubmit=e=>{e.preventDefault();send(input.value)}
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(input.value)}}
+const offline=typeof offlineQuote==='function'
+if(offline) {
+  source.replaceChildren(new Option('上海一快照','snapshot'),new Option('模拟数据','demo'))
+  source.value='snapshot'
+} else {
+  fetch('/api/status').then(r=>r.json()).then(d=>{parser.hidden=!d.modelAvailable}).catch(()=>{})
+}
+init()
+async function requestQuote(payload){
+  if(offline)return offlineQuote(payload)
+  const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+  const data=await res.json()
+  if(!res.ok)throw new Error(data.error)
+  return data
+}
+
+async function offlineQuote({message,need,source}){const next=await interpret(message,need);return {need:next,...await resolve(next,source,source==="snapshot"?snapshot:demo)}}</script>
+</body></html>
